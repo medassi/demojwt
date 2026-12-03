@@ -16,8 +16,15 @@ if ($tab[0] === "Bearer") {
     $accessTokenClient = $tab[1];
     try {
         $decodedJWT = JWT::decode($accessTokenClient, new Key("mabelleappdemojwtquitrouvequelacleesttooshort@2026", "HS256"));
-        echo "Token valide de ".((array)$decodedJWT)['sub'] ;
+        echo json_encode([
+            "success" => true,
+            "message" => "Token valide de ".((array)$decodedJWT)['sub']
+        ]);
     } catch (Throwable $th) {
-        echo $th->getMessage();
+        http_response_code(401) ;
+        echo json_encode([
+            "success" => false,
+            "message" => $th->getMessage()
+        ]);
     }
 }
